@@ -19,6 +19,45 @@ specific platform to have new content. In cases like that, the untested feature 
 Additional Note: Error versions can have beta, dev, and release version
 before and afterwards due to the multi-use of the version type.
 
+## v26.2.0-dev.1 fixes - Dev 19
+Issue: Cannot commit v26.2.0-dev.1 due to errors with files moved from BargazLive
+Fix: Remove the old website folder, create a new one, and copy-paste from BargazLive's main branch.
+
+Deleted after re-paste: (due to lack of need for what it provided, or from being merged with a new file)
+- .vscode/
+- .env.example
+- .gitignore
+- bargaz
+- .bargaz.cmd
+- README.md
+- CHANGELOG.md
+- package.json
+- package-lock.json
+- ecosystem.config.cjs
+
+Note: I'm unsure if the fix has fully worked. Source Control shows all folders and files in website, but Explorer only shows single files that aren't in another folder (like proxy.js) This bug also includes being able to create a folder like app or screens within the correct spot and it shows the correct data in it, but upon clicking on a different tab on ym computer or clicking other files, the folder disapears again. I've tried refreshing explorer, refreshing vsc, closing and opening vsc, and creating a text file in the app folder.
+
+Additional Note: Changes made in the changelog below within the website folder likely has not been kept.
+
+## v26.2.0-dev.1 - Dec 18
+- Added development branch
+- Changed .gitignore
+  - Excludes everything by default with exceptions listed
+  - Has additional exclusions just in case
+- Added all website related files from BargazLive repo
+- Merged the website's package.json into the main one
+- Edited next.config.mjs to reflect new location for the version
+- Moved ecosystem.config.cjs to the root and replaced its content to fit it's new location
+- Edited github-files.js to better centeralize how the website recieves documentation
+- Edited RepoMarkdownScreen to fix dead code and handle local document retrieval
+- Edited UpdatesScreen to remove dead code and prevent displaying the wrong changelog if one is unreachable
+- Edited the screens for Privacy Policy, TOS, and the Licenses to direct to the correct documents
+- Edited LicenseDetailsScreen to remove dead code and direct to the correct documents
+- Replaced Bargaz base and base.bargaz.app with Bargaz Core System and core.bargaz.app
+- Renamed the health directory to api and updated installation and systemd references
+- Started to setup standardized API access
+Note: package-lock.json is NOT up to date.
+
 ## v26.1.2 - Nov 13
 - Updated the README license link
 - Added new Privacy Policy

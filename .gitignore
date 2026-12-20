@@ -1,45 +1,140 @@
-node_modules/
-.venv/
-venv/
+# Ignore everything by default
+*
+
+# Project configuration and documentation
+!/.gitignore
+!/.env.example
+!/README.md
+!/CHANGELOG.md
+!/package.json
+!/package-lock.json
+
+# Source files
+!/backup-databases.js
+!/config.js
+!/diagnosticMonitor.js
+!/install-system.sh
+!/logging.js
+!/shutdownCoordinator.js
+!/upsMonitor.js
+!/upsStatus.js
+
+# API
+!/api/
+!/api/**
+!/api/diagnostics.py
+!/api/api_server.py
+!/api/standard/
+!/api/standard/**
+!/api/standard/contract.mjs
+!/api/standard/responses.mjs
+!/api/standard/server.mjs
+
+# Legal
+!/legal/
+!/legal/**
+
+# Systemd
+!/systemd/
+!/systemd/**
+!/systemd/*.service
+!/systemd/*.timer
+
+# UPS
+!/ups/
+!/ups/**
+!/ups/INA219.py
+!/ups/LICENSE
+!/ups/ups-shutdown
+!/ups/ups_minotor.py
+
+# Credentials and secrets
 .env
 .env.*
-!.env.example
+!/.env.example
 *.pem
 *.key
 *.p12
 *.pfx
 *.p8
+credentials.json
 token
 token.*
-credentials.json
-.secrets/
 secrets/
+.secrets/
+.ssh/
+
+# Databases and runtime data
+databases/
+data/
 *.db
 *.db-*
-*.db.partial
+*.db.*
 *.sqlite
 *.sqlite-*
+*.sqlite.*
 *.sqlite3
 *.sqlite3-*
-*.log
+*.sqlite3.*
+bot-config.json
+data.json
+
+# Logs and process management
 logs/
+*.log
+*.pid
+*.pid-lock
+.pm2/
+
+# Dependencies and generated files
+node_modules/
+.venv/
+venv/
 __pycache__/
 *.pyc
+.next/
+out/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Personal configuration
+.gitconfig
+.bashrc
+.bash_history
+.bash_profile
+.profile
+
+# Nested repositories
+Bargaz/
+BargazCoreSystem/
+BargazBot/
+BargazLive/
+
+# Temporary files and archives
+*.tmp
+*.swp
+*.swo
+*~
+*.zip
 *.7z
 *.tar
 *.tar.gz
 *.tgz
-*.zip
 *.img
-/BargazBot/
-/BargazLive/
-/ups/*
-!/ups/ups_monitor.py
-!/ups/ups-shutdown
-!/ups/INA219.py
-!/ups/LICENSE
 .DS_Store
 Thumbs.db
-*.swp
-*.swo
-*~
+
+# Website
+!/website/
+!/website/**
+!/website/.env.example
+/website/app/preview/
+/website/.bargaz-host.json
+/website/.bargaz-host.log
+
+!/ecosystem.config.cjs
+
+!/health/
+!/health/**

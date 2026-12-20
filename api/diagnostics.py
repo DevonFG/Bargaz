@@ -47,8 +47,8 @@ COMPONENTS = {
     "bargazbot": os.path.join(REPO_DIR, "BargazBot"),
     "bargazlive": os.path.join(REPO_DIR, "BargazLive")
 }
-INSTALLED_HEALTH_DIR = "/opt/bargaz-system/health"
-HEALTH_FILES         = ["diagnostics.py", "health_server.py"]
+INSTALLED_API_DIR = "/opt/bargaz-system/api"
+API_FILES         = ["diagnostics.py", "api_server.py"]
 
 def run_check(command):
     try:
@@ -330,10 +330,10 @@ def file_checksum(path):
 def check_installed_copy():
     mismatched = []
 
-    for name in HEALTH_FILES:
-        source = file_checksum(os.path.join(REPO_DIR, "health", name))
+    for name in API_FILES:
+        source = file_checksum(os.path.join(REPO_DIR, "api", name))
         installed = file_checksum(
-            os.path.join(INSTALLED_HEALTH_DIR, name)
+            os.path.join(INSTALLED_API_DIR, name)
         )
 
         if source is None or installed is None or source != installed:
@@ -360,7 +360,7 @@ def get_versions():
 
     return {
         "components": components,
-        "installed_health_files": check_installed_copy(),
+        "installed_api_files": check_installed_copy(),
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
 

@@ -46,7 +46,7 @@ MARKER="$MARKER_DIR/install.sha256"
 install -d -m 755 "$MARKER_DIR"
 
 mapfile -t SOURCE_FILES < <(
-    find "$SOURCE_DIR/ups" "$SOURCE_DIR/health" "$SOURCE_DIR/systemd" \
+    find "$SOURCE_DIR/ups" "$SOURCE_DIR/api" "$SOURCE_DIR/systemd" \
         -maxdepth 1 -type f | sort
 )
 
@@ -63,7 +63,7 @@ fi
 install -d -m 755 \
     /opt/bargaz-system \
     /opt/bargaz-system/ups \
-    /opt/bargaz-system/health
+    /opt/bargaz-system/api
 
 install -o root -g root -m 644 \
     "$SOURCE_DIR/ups/INA219.py" \
@@ -76,9 +76,9 @@ install -o root -g root -m 755 \
     /opt/bargaz-system/ups/ups-shutdown
 
 install -o root -g root -m 644 \
-    "$SOURCE_DIR/health/health_server.py" \
-    "$SOURCE_DIR/health/diagnostics.py" \
-    /opt/bargaz-system/health/
+    "$SOURCE_DIR/api/api_server.py" \
+    "$SOURCE_DIR/api/diagnostics.py" \
+    /opt/bargaz-system/api/
 
 for unit in \
     health-server.service \

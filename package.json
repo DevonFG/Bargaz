@@ -1,10 +1,14 @@
 {
   "name": "bargaz",
-  "version": "26.1.2",
+  "version": "26.2.0-dev.1",
   "description": "",
   "main": "backup-databases.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "website:dev": "cd website && next dev -H 127.0.0.1 -p 3100",
+    "website:build": "cd website && next build",
+    "website:start": "cd website && next start -H 127.0.0.1 -p 3100",
+    "website:host": "node website/host.mjs"
   },
   "repository": {
     "type": "git",
@@ -21,7 +25,14 @@
   "private": true,
   "dependencies": {
     "better-sqlite3": "^12.11.1",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "fastify": "^5.12.10"
   },
   "allowScripts": {
     "better-sqlite3@12.11.1": true

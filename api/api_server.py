@@ -164,5 +164,5 @@ if __name__ == "__main__":
     threading.Thread(target=update_diagnostics, daemon=True).start()
 
     server = HTTPServer((HOST, PORT), HealthHandler)
-    print(f"Bargaz health server listening on {HOST}:{PORT}", flush=True)
+    print(f"Bargaz API server listening on {HOST}:{PORT}", flush=True)
     server.serve_forever()
